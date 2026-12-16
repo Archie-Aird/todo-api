@@ -1,54 +1,50 @@
 import json
+import os
 from pathlib import Path
-from fastapi import FastAPI, HTTPException
-import asyncio
 
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel, Field
 
 app = FastAPI()
-working = True
-data = []
+file_path = Path(__file__).with_name("data.json")
 
-file_path = Path("data.json")
-
-# Create the file with an empty list if it doesn't exist
-if not file_path.exists():
-    file_path.write_text("[]")
-
-# Read and parse the JSON data
-content = file_path.read_text().strip()
+content = file_path.read_text(encoding="utf-8").strip() if file_path.exists() else ""
 data = json.loads(content) if content else []
 
-async def update_file():
-    print("Upadting file...", end="")
-    with open("data.json", "w") as f:
-        json.dump(data, f)
-    print("Success")
+class NewTask(BaseModel):
+    task: str = Field(min_length=1)
+
+def save():
+    tmp = file_path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data), encoding="utf-8")
+    os.replace(tmp, file_path)  # swaps the new file in atomically
+
+def check_id(item_id: int):
+    if not 0 <= item_id < len(data):
+        raise HTTPException(status_code=404, detail="Item not found")
 
 @app.get("/")
 def read_status():
-    return {"server_online": True, "working": working}
+    return {"server_online": True}
 
-@app.get("/todos/")
-def get_tasks():
+@app.get("/todos")
+async def get_tasks():
     return [{"id": n, **x} for n, x in enumerate(data)]
 
-@app.get("/todo/{item_id}", responses={404: {"description": "Task not found"}})
-def get_task(item_id: int):
-    if 0 <= item_id < len(data):
-        return {"id": item_id, **data[item_id]}
-    raise HTTPException(status_code=404, detail="Item not found")
+@app.get("/todos/{item_id}", responses={404: {"description": "Task not found"}})
+async def get_task(item_id: int):
+    check_id(item_id)
+    return {"id": item_id, **data[item_id]}
 
-@app.post("/todo")
-async def make_task(task: str):
-    di = {"task": task, "completed": False}
-    data.append(di)
-    task = asyncio.create_task(update_file())
-    return {"id": len(data) - 1, **di}
+@app.post("/todos", status_code=201)
+async def make_task(body: NewTask):
+    data.append({"task": body.task, "completed": False})
+    save()
+    return {"id": len(data) - 1, **data[-1]}
 
-@app.patch("/todo/mark/{item_id}", responses={404: {"description": "Task not found"}})
+@app.patch("/todos/{item_id}", responses={404: {"description": "Task not found"}})
 async def complete_task(item_id: int, status: bool = True):
-    if 0 <= item_id < len(data):
-        data[item_id]["completed"] = status
-        asyncio.create_task(update_file())
-        return {"id": item_id, **data[item_id]}
-    raise HTTPException(status_code=404, detail="Item not found")
+    check_id(item_id)
+    data[item_id]["completed"] = status
+    save()
+    return {"id": item_id, **data[item_id]}
