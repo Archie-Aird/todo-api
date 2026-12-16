@@ -12,10 +12,10 @@ This project is currently not finished. I am just starting infastructure for the
 - Make frontend.
 ## How to Run
 1. Make a virtual enviroment.
-```powershell
-python -m venv .venv
-```
-2. Activate the created virtual enviroment.
+   ```powershell
+   python -m venv .venv
+   ```
+2. Activate the created virtual enviroment. \
     **Windows**
     ```powershell
     .venv\Scripts\activate.ps1
