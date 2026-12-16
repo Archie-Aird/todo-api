@@ -4,12 +4,12 @@ This is a little project I started to start FastAPI.
 ## Status
 This project is currently not finished. I am just starting infastructure for the project at the moment.
 ## Roadmap
-- Write software.
-- Document software.
-- Package software
-- Publish software.
-- Completed.
-- Make frontend.
+- [x] Write software.
+- [x] Document software. (Note: documentation is provided by FastAPI)
+- [ ] Package software.
+- [ ] Publish software.
+- [ ] Completed.
+- [ ] Make frontend.
 ## How to Run
 1. Make a virtual enviroment.
    ```powershell
