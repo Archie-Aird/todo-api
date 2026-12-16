@@ -4,6 +4,8 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
+import uvicorn
+
 
 app = FastAPI()
 file_path = Path(__file__).with_name("data.json")
@@ -48,3 +50,7 @@ async def complete_task(item_id: int, status: bool = True):
     data[item_id]["completed"] = status
     save()
     return {"id": item_id, **data[item_id]}
+
+if __name__ == "__main__":
+    # Pass the 'app' object directly instead of a string like "main:app"
+    uvicorn.run(app, host="127.0.0.1", port=8000)
