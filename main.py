@@ -45,7 +45,7 @@ async def make_task(body: NewTask):
     return {"id": len(data) - 1, **data[-1]}
 
 @app.delete("/todos/{item_id}", responses={404: {"description": "Task not found"}})
-async def complete_task(item_id: int, status: bool = True):
+async def complete_task(item_id: int):
     check_id(item_id)
     data.pop(item_id)
     save()
