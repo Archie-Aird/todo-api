@@ -44,12 +44,12 @@ async def make_task(body: NewTask):
     save()
     return {"id": len(data) - 1, **data[-1]}
 
-@app.patch("/todos/{item_id}", responses={404: {"description": "Task not found"}})
+@app.delete("/todos/{item_id}", responses={404: {"description": "Task not found"}})
 async def complete_task(item_id: int, status: bool = True):
     check_id(item_id)
-    data[item_id]["completed"] = status
+    data.pop(item_id)
     save()
-    return {"id": item_id, **data[item_id]}
+    return {"success": True}
 
 if __name__ == "__main__":
     # Pass the 'app' object directly instead of a string like "main:app"
