@@ -2,14 +2,14 @@
 ## Synopsis
 This is a little project I started to start FastAPI.
 ## Status
-This project is currently not finished. I am just starting infastructure for the project at the moment.
+This project is currently finished. I am just contemplating creating a web UI (besides Swagger).
 ## Roadmap
 - [x] Write software.
 - [x] Document software. (Note: documentation is provided by FastAPI)
-- [ ] Package software.
-- [ ] Publish software.
-- [ ] Completed.
-- [ ] Make frontend.
+- [x] Package software.
+- [x] Publish software.
+- [x] Completed.
+- [x] Make frontend. (note it is currently a CLI)
 ## How to Run
 1. Make a virtual enviroment.
    ```powershell
@@ -32,6 +32,7 @@ This project is currently not finished. I am just starting infastructure for the
     ```bash
     fastapi dev
     ```
+Note: you can run a prebuilt executable from the Releases tab. This, for some reason will not save on disk.
 ## Contributors
 <a href="https://github.com/Archie-Aird/todo-api/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=Archie-Aird/todo-api" />
